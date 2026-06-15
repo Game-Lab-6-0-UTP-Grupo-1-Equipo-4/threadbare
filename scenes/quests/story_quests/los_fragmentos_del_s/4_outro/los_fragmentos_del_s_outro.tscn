@@ -18,9 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://v3usqiwy5wpr" path="res://scenes/game_elements/props/decoration/rock/rock.tscn" id="16_rock"]
 [ext_resource type="PackedScene" uid="uid://dm2tlhvjut08q" path="res://scenes/game_elements/fx/shine_particles/shine_particles.tscn" id="17_shine"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ova6w"]
-size = Vector2(1205, 431)
-
 [sub_resource type="Animation" id="Animation_ambient"]
 resource_name = "ambient"
 length = 7.0
@@ -40,25 +37,26 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_outro"]
 _data = {
-"ambient": SubResource("Animation_ambient")
+&"ambient": SubResource("Animation_ambient")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ova6w"]
+size = Vector2(1205, 431)
 
 [node name="LosFragmentosDelSOutro" type="Node2D" unique_id=1273842832]
 
-[node name="DreamLight" type="CanvasModulate" parent="."]
+[node name="DreamLight" type="CanvasModulate" parent="." unique_id=325224868]
 color = Color(0.95, 0.84, 0.93, 1)
 
-[node name="AmbientAnimation" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_outro")
-}
-autoplay = "ambient"
+[node name="AmbientAnimation" type="AnimationPlayer" parent="." unique_id=895679147]
+libraries/ = SubResource("AnimationLibrary_outro")
+autoplay = &"ambient"
 
 [node name="HUD" parent="." unique_id=260989644 instance=ExtResource("1_vam7k")]
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=874277128]
 
-[node name="VoidChromakey" type="TileMapLayer" parent="TileMapLayers"]
+[node name="VoidChromakey" type="TileMapLayer" parent="TileMapLayers" unique_id=940290886]
 tile_set = ExtResource("10_vchk")
 
 [node name="Ground" type="TileMapLayer" parent="TileMapLayers" unique_id=2114459651]
@@ -69,7 +67,7 @@ tile_set = ExtResource("2_1pigc")
 tile_map_data = PackedByteArray("AAAAAAUAAQAGAAMAAAABAAUAAQAGAAMAAAACAAUAAQAGAAMAAAADAAUAAQAGAAMAAAAEAAUAAQAGAAMAAAAFAAUAAQAGAAMAAAAGAAUAAQAGAAMAAAAHAAUAAQAGAAMAAAAIAAUAAQAGAAMAAAAJAAUAAQAGAAMAAAAKAAUAAQAGAAMAAAALAAUAAQAGAAMAAAAMAAUAAQAGAAMAAAANAAUAAQAGAAMAAAAOAAUAAQAGAAMAAAAPAAUAAQAGAAMAAAD//wUAAQAGAAMAAAD+/wUAAQAGAAMAAAD9/wUAAQAGAAMAAAD8/wUAAQAGAAMAAAD7/wUAAQAGAAMAAAD6/wUAAQAGAAMAAAD5/wUAAQAGAAMAAAD4/wUAAQAGAAMAAAD3/wUAAQAGAAMAAAD2/wUAAQAFAAMAAAAQAAUAAQAGAAMAAAARAAUAAQAGAAMAAAASAAUAAQAGAAMAAAATAAUAAQAGAAMAAAAUAAUAAQAGAAMAAAAVAAUAAQAGAAMAAAAWAAUAAQAGAAMAAAAXAAUAAQAHAAMAAAA=")
 tile_set = ExtResource("2_1pigc")
 
-[node name="Elevation" type="TileMapLayer" parent="TileMapLayers"]
+[node name="Elevation" type="TileMapLayer" parent="TileMapLayers" unique_id=972212767]
 modulate = Color(0.8, 0.72, 0.94, 1)
 tile_set = ExtResource("11_elev2")
 
@@ -92,27 +90,27 @@ sprite_frames = ExtResource("3_w5pn3")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Rock" parent="OnTheGround" instance=ExtResource("16_rock")]
+[node name="Rock" parent="OnTheGround" unique_id=393928966 instance=ExtResource("16_rock")]
 position = Vector2(200, 400)
 
-[node name="Rock2" parent="OnTheGround" instance=ExtResource("16_rock")]
+[node name="Rock2" parent="OnTheGround" unique_id=1888414367 instance=ExtResource("16_rock")]
 position = Vector2(680, 410)
 
-[node name="Bush" parent="OnTheGround" instance=ExtResource("14_bush")]
+[node name="Bush" parent="OnTheGround" unique_id=1449280050 instance=ExtResource("14_bush")]
 position = Vector2(140, 360)
 
-[node name="Bush2" parent="OnTheGround" instance=ExtResource("14_bush")]
-position = Vector2(740, 370)
+[node name="Bush2" parent="OnTheGround" unique_id=1678090457 instance=ExtResource("14_bush")]
+position = Vector2(794, 447)
 
-[node name="Flower" parent="OnTheGround" instance=ExtResource("15_flower")]
+[node name="Flower" parent="OnTheGround" unique_id=1046847124 instance=ExtResource("15_flower")]
 position = Vector2(300, 430)
 
-[node name="Flower2" parent="OnTheGround" instance=ExtResource("15_flower")]
+[node name="Flower2" parent="OnTheGround" unique_id=17627849 instance=ExtResource("15_flower")]
 position = Vector2(560, 420)
 
-[node name="ShineParticles" parent="OnTheGround" instance=ExtResource("17_shine")]
-position = Vector2(480, 320)
+[node name="ShineParticles" parent="OnTheGround" unique_id=1557671875 instance=ExtResource("17_shine")]
 modulate = Color(0.95, 0.84, 0.93, 1)
+position = Vector2(480, 320)
 emitting = true
 one_shot = false
 
@@ -124,7 +122,7 @@ dialogue = ExtResource("5_hqbik")
 next_scene = "uid://cufkthb25mpxy"
 metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
-[node name="BackgroundMusic" type="Node" parent="."]
+[node name="BackgroundMusic" type="Node" parent="." unique_id=6843452]
 script = ExtResource("12_bgmus")
 stream = ExtResource("13_bgmus")
 metadata/_custom_type_script = "uid://c8405c212rbn6"
@@ -252,6 +250,61 @@ position = Vector2(179.41022, 289.3844)
 scale = Vector2(0.96739507, 0.95261586)
 sprite_frames = ExtResource("8_27tog")
 
+[node name="Tree25" parent="Forest/Tree25" unique_id=1572274079 instance=ExtResource("7_nbxld")]
+position = Vector2(741.7753, 214.7934)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25" unique_id=263359615 instance=ExtResource("7_nbxld")]
+position = Vector2(-479.77594, 25.345001)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25" unique_id=845776184 instance=ExtResource("7_nbxld")]
+position = Vector2(-251.83925, 18.508316)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25" unique_id=1507705092 instance=ExtResource("7_nbxld")]
+position = Vector2(331.11774, -7.285816)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree25" unique_id=1731973574 instance=ExtResource("7_nbxld")]
+position = Vector2(-479.77594, 25.345001)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree26" parent="Forest/Tree25/Tree25/Tree25/Tree25" unique_id=1404062553 instance=ExtResource("7_nbxld")]
+position = Vector2(-251.83925, 18.508316)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree26" unique_id=1152126314 instance=ExtResource("7_nbxld")]
+position = Vector2(813.87286, -25.802471)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree26/Tree25" unique_id=1699863541 instance=ExtResource("7_nbxld")]
+position = Vector2(-479.77594, 25.345001)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree26" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree26/Tree25" unique_id=595083079 instance=ExtResource("7_nbxld")]
+position = Vector2(-251.83925, 18.508316)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree26/Tree25/Tree26" unique_id=1777185255 instance=ExtResource("7_nbxld")]
+position = Vector2(357.43707, -22.238335)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
+[node name="Tree25" parent="Forest/Tree25/Tree25/Tree25/Tree25/Tree26/Tree25/Tree26/Tree25" unique_id=1777347800 instance=ExtResource("7_nbxld")]
+position = Vector2(-479.77594, 25.345001)
+scale = Vector2(0.96739507, 0.95261586)
+sprite_frames = ExtResource("8_27tog")
+
 [node name="Tree26" parent="Forest" unique_id=612912990 instance=ExtResource("7_nbxld")]
 position = Vector2(7.153347, 271.36307)
 scale = Vector2(1.1526139, 1.1974825)
@@ -345,6 +398,14 @@ scale = Vector2(1.0857643, 1.0913429)
 
 [node name="Tree48" parent="Forest" unique_id=427435192 instance=ExtResource("7_nbxld")]
 position = Vector2(573.9232, 287.15823)
+scale = Vector2(0.7914543, 0.8055921)
+
+[node name="Tree48" parent="Forest/Tree48" unique_id=1786237970 instance=ExtResource("7_nbxld")]
+position = Vector2(-20.118835, 306.41034)
+scale = Vector2(0.7914543, 0.8055921)
+
+[node name="Tree48" parent="Forest/Tree48/Tree48" unique_id=1230153581 instance=ExtResource("7_nbxld")]
+position = Vector2(-22.349731, -161.7927)
 scale = Vector2(0.7914543, 0.8055921)
 
 [node name="Tree49" parent="Forest" unique_id=1320319017 instance=ExtResource("7_nbxld")]
