@@ -1,4 +1,5 @@
-StoryQuestGame Design Document
+
+StoryQuestGame Design Document
 
 
 Nombre del Equipo:
@@ -61,7 +62,7 @@ Un latido sordo que acompaña a la Tormenta Negra.
 Minijuegos
 La aventura está formada por tres minijuegos conectados narrativamente: cada uno permite al jugador recuperar un fragmento o núcleo de sueño. Las mecánicas no son arbitrarias: cada una está justificada dentro de la historia.
 
-Los sonidos son ecos de recuerdos: El jugador los repite porque está reconstruyendo memorias rotas.
+Los sonidos son ecos de recuerdos: El jugador los repite porque está reconstruyendo memorias rotas.notas
 Las gotas oscuras son corrupción que pudre los recuerdos: el jugador las devuelve con su espada y llena jarrones de energía de sueños.
 Los Buscadores detectan recuerdos perdidos: El jugador los evita porque él mismo es, sin saberlo, un recuerdo perdido.
 
@@ -118,7 +119,7 @@ Personajes(s):
 
  
 
-Escenario:
+Escenario:notas
 Un sueño más amplio: jarrones de cristal alineados en el suelo, gotas oscuras cayendo desde un techo invisible y linternas de los Buscadores barriendo el espacio. Al final del nivel, el horizonte se vuelve negro: la Tormenta se acerca.
 Narración:
 La corrupción avanza. Las gotas no son agua: son fragmentos oscuros que pudren los recuerdos. Hay que devolverlas antes de que se asienten. Y los Buscadores no son guardias: detectan recuerdos perdidos como tú.
@@ -126,7 +127,7 @@ Diálogo(s):
 •     Voz: No las dejes caer.
 •     Buscador: Intruso localizado.
 •     Voz: Corre. Eso no recuerda lo que es.
-Objetivo:
+Objetivo:notas
 Limpiar la corrupción llenando los jarrones de energía de sueños, evitar la luz de los Buscadores y escapar de la Tormenta Negra para obtener el Fragmento de sueño 2.
 Mecánicas:
 •     Combate por timing: golpear las gotas oscuras con la espada las revierte y llena un jarrón cercano.
@@ -154,7 +155,7 @@ Objetivo:
 Usar las tres mecánicas combinadas (música, corrupción y sigilo) para alcanzar los tres núcleos de sueño y unirlos en un altar central, abriendo el acceso al recuerdo final.
 Mecánicas:
 •     Tres pequeñas zonas, una por mecánica, cada una culmina en un núcleo de sueño.
-•     Núcleo 1 — Puzle musical extendido: secuencias más largas y notas que se “olvidan” (desaparecen) si tardas demasiado en repetirlas.
+•     Núcleo 1 — Puzle musical extendido: secuencias más largas notasque se “olvidan” (desaparecen) si tardas demasiado en repetirlas.
 •     Núcleo 2 — Corrupción intensa: gotas más rápidas y varios jarrones que llenar de forma simultánea.
 •     Núcleo 3 — Sigilo avanzado: varios Buscadores patrullando en patrones cruzados que el jugador debe leer para avanzar.
 •     Al colocar los tres núcleos en el altar central, se abre el último recuerdo y arranca el Outro.

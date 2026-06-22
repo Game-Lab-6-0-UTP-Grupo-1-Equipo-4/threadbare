@@ -44,7 +44,7 @@ el último recuerdo y arranca el outro con el plot twist.
 **Justificación diegética de cada mecánica** (importante para el diseño):
 - Los **sonidos** son ecos de recuerdos → el jugador los repite porque reconstruye memorias.
 - Las **gotas oscuras** son corrupción que pudre los recuerdos → el jugador las
-  devuelve y llena jarrones de energía de sueños.
+  devuelve y llena notas de energía de sueños.
 - Los **Buscadores** detectan recuerdos perdidos → el jugador los evita porque él
   mismo es, sin saberlo, un recuerdo perdido.
 
@@ -83,9 +83,9 @@ el último recuerdo y arranca el outro con el plot twist.
 
 ### Minijuego 2 — "Sombras en el Agua" (corrupción + sigilo + persecución)
 - **Escenario (mockup `2MINIGAME.png`):** sueño amplio, suelo de piedra,
-  **jarrones/linternas de cristal** alineados, gotas oscuras cayendo, conos de luz
+  **notas/linternas de cristal** alineados, gotas oscuras cayendo, conos de luz
   de los Buscadores barriendo. Al fondo, un rostro/horizonte negro: la Tormenta.
-- **Objetivo:** limpiar corrupción llenando jarrones, evitar la luz de los
+- **Objetivo:** limpiar corrupción llenando notas, evitar la luz de los
   Buscadores y escapar de la Tormenta → **Fragmento 2**.
 - **Mecánicas (3 sistemas):**
   1. **Combate por timing:** golpear gotas oscuras con la espada las revierte y
@@ -93,7 +93,7 @@ el último recuerdo y arranca el outro con el plot twist.
   2. **Sigilo:** evitar el cono de luz de los Buscadores; si te detectan, reinicias el sector.
   3. **Persecución final:** aparece la Tormenta; el jugador usa la tela (hilos del
      sueño) para engancharse a puntos altos y huir.
-- **Mapea a:** `FillGameLogic` (jarrones = `FillingBarrel`, gotas = `Projectile` /
+- **Mapea a:** `FillGameLogic` (notas = `FillingBarrel`, gotas = `Projectile` /
   `ThrowingEnemy`) + `StealthGameLogic` (Buscadores = `Guard` con `player_detected`).
 
 ### Minijuego 3 — "El Sueño Abandonado" (las 3 mecánicas combinadas + plot twist)
@@ -105,7 +105,7 @@ el último recuerdo y arranca el outro con el plot twist.
   central → abre el recuerdo final → Outro.
 - **Mecánicas:** tres zonas, una por mecánica:
   - **Núcleo 1:** puzle musical extendido; las notas se "olvidan" (desaparecen) si tardas.
-  - **Núcleo 2:** corrupción intensa; gotas más rápidas y varios jarrones a la vez.
+  - **Núcleo 2:** corrupción intensa; gotas más rápidas y varios notas a la vez.
   - **Núcleo 3:** sigilo avanzado; varios Buscadores en patrones cruzados.
 - **Mapea a:** combinación de los tres sistemas anteriores en una sola escena.
 
@@ -141,7 +141,7 @@ Estos son los ladrillos. **No reescribir; reusar.**
   - Señal: `goal_reached`. `@export barrels_to_win`, `@export autostart`.
   - Grupos usados: `"filling_barrels"` (tipo `FillingBarrel`, con `label`/`color`),
     `"throwing_enemy"` (tipo `ThrowingEnemy`), `"projectiles"`.
-  - Asigna a cada enemigo qué `label`/`color` puede lanzar según los jarrones vivos.
+  - Asigna a cada enemigo qué `label`/`color` puede lanzar según los notas vivos.
   - `start()` arranca; al completar `barrels_to_win` emite `goal_reached`.
   - Tutorial upstream: github.com/endlessm/threadbare/discussions/1323
 - `stealth_game_logic.gd` → `class_name StealthGameLogic extends Node` (`@tool`)
@@ -170,7 +170,7 @@ los_fragmentos_del_s/
 ├── tiles/                          # ~12 tilesets propios (water, foam, grass, void, etc.)
 ├── 0_intro/        los_fragmentos_del_s_intro.tscn        + intro.dialogue
 ├── 1_stealth/      los_fragmentos_del_s_stealth.tscn      (Buscadores)
-├── 2_combat/       los_fragmentos_del_s_combat.tscn       (gotas/jarrones = fill)
+├── 2_combat/       los_fragmentos_del_s_combat.tscn       (gotas/notas = fill)
 ├── 3_sequence_puzzle/ los_fragmentos_del_s_sequence_puzzle.tscn  (musical)
 └── 4_outro/        los_fragmentos_del_s_outro.tscn        + outro.dialogue
 ```
@@ -185,7 +185,7 @@ los_fragmentos_del_s/
   Camera2D, un `SequencePuzzle` con **6 objetos** (Blue/Pink/Yellow/Green/Purple/Red),
   **2 HintSigns**, **2 Steps**, `CollectibleItem` (el fragmento) y un `Sign`.
 - **`2_combat` (≈133 líneas):** `PlayerMode`, `Cinematic`, `FillGameLogic`, TileMaps,
-  Player, `ThrowingNPC`, **6 Targets** (jarrones), `CollectibleItem`, `RepelPowerup`,
+  Player, `ThrowingNPC`, **6 Targets** (notas), `CollectibleItem`, `RepelPowerup`,
   `HUD`, Camera2D.
 - **`1_stealth` (≈130 líneas):** `StealthGameLogic`, `CanvasModulate` (oscuridad),
   TileMaps, Player+Camera, **2 Guards** con `Path2D` de patrulla, `Checkpoint`, `HUD`,
@@ -195,7 +195,7 @@ los_fragmentos_del_s/
 Lo que falta para que sean **nuestros prototipos**:
 
 1. **Re-tematización visual** al estilo onírico (tiles, paletas, partículas, las
-   campanas reales en vez de objetos genéricos, jarrones de cristal, linternas de Buscadores).
+   campanas reales en vez de objetos genéricos, notas de cristal, linternas de Buscadores).
 2. **Ajuste de mecánicas a la narrativa** (secuencias 3→4→5; notas que se olvidan en
    el M3; gotas como corrupción; conos de luz; persecución de la Tormenta).
 3. **Diálogos** (`.dialogue`) con las líneas de la Voz del Soñador del GDD.
@@ -222,7 +222,7 @@ Priorizar por menor riesgo / mayor cobertura existente:
 1. **Minijuego 1 (musical)** — el más autocontenido y ya casi completo. Ajustar a
    secuencias 3→4→5, mapear los 6 objetos a campanas con nota/SFX, validar `solved`
    → entrega del Fragmento 1. **Mejor punto de partida.**
-2. **Minijuego 2 (fill)** — usar `FillGameLogic` con 6 jarrones; gotas como
+2. **Minijuego 2 (fill)** — usar `FillGameLogic` con 6 notas; gotas como
    `ThrowingEnemy`; afinar timing del combate. Dejar el sigilo y la persecución de la
    Tormenta como capas siguientes.
 3. **Sigilo** — `StealthGameLogic` ya conecta guards; ajustar patrullas, conos de luz
@@ -248,7 +248,7 @@ Priorizar por menor riesgo / mayor cobertura existente:
 project.godot                                   # Godot 4.6, GL Compatibility
 scenes/game_logic/sequence_puzzle.gd            # mecánica musical
 scenes/game_logic/sequence_puzzle_step.gd
-scenes/game_logic/fill_game_logic.gd            # mecánica corrupción/jarrones
+scenes/game_logic/fill_game_logic.gd            # mecánica corrupción/notas
 scenes/game_logic/stealth_game_logic.gd         # mecánica Buscadores
 scenes/eternal_loom_sokoban/                     # minijuego de referencia completo
 scenes/quests/story_quests/los_fragmentos_del_s/ # NUESTRA quest (ya scaffoldeada)
