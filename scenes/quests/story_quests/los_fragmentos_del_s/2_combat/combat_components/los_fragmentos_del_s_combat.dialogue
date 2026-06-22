@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: The Threadbare Authors
 # SPDX-License-Identifier: MPL-2.0
 ~ start
-Jarrones de cristal se alinean en el suelo. Desde un techo invisible caen gotas de algo oscuro, lento, pesado.
+Notas de cristal se alinean en el suelo. Desde un techo invisible caen gotas de algo oscuro, lento, pesado.
 Voz del Soñador: "[i]No las dejes caer.[/i]"
 ???: "¿Qué son esas gotas?"
 Voz del Soñador: "[i]Corrupción. Fragmentos oscuros que pudren los recuerdos si se asientan.[/i]"
-Voz del Soñador: "[i]Devuélvelas con tu espada. Llena los jarrones antes de que toquen el suelo.[/i]"
+Voz del Soñador: "[i]Devuélvelas con tu espada. Llena las notas antes de que toquen el suelo.[/i]"
 ???: "Entendido. No dejaré que los recuerdos se corrompan."
 => END
 
