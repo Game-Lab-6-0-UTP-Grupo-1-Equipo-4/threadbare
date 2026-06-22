@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c0104ickpm3ru" path="res://scenes/game_elements/props/decoration/flower/flower.tscn" id="15_flower"]
 [ext_resource type="PackedScene" uid="uid://v3usqiwy5wpr" path="res://scenes/game_elements/props/decoration/rock/rock.tscn" id="16_rock"]
 [ext_resource type="PackedScene" uid="uid://dm2tlhvjut08q" path="res://scenes/game_elements/fx/shine_particles/shine_particles.tscn" id="17_shine"]
+[ext_resource type="Script" path="res://scenes/quests/story_quests/los_fragmentos_del_s/4_outro/outro_components/fullscreen_cover.gd" id="18_cover"]
 
 [sub_resource type="Animation" id="Animation_ova6w"]
 resource_name = "Outro"
@@ -382,12 +383,12 @@ y_sort_enabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="OnTheGround/CanvasLayer" unique_id=1198442478]
 position = Vector2(651.25, 371.93753)
-scale = Vector2(1.0549675, 1.0797757)
 sprite_frames = SubResource("SpriteFrames_780gt")
 animation = &"outro"
 autoplay = "outro"
 frame = 19
 frame_progress = 0.5866
+script = ExtResource("18_cover")
 
 [node name="Character" type="AnimatedSprite2D" parent="OnTheGround" unique_id=1142153150]
 position = Vector2(400, 349)
