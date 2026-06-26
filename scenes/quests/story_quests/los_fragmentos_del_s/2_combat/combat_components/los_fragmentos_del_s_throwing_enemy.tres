@@ -14,14 +14,6 @@ region = Rect2(64, 0, 64, 64)
 atlas = ExtResource("1_entity")
 region = Rect2(128, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e3"]
-atlas = ExtResource("1_entity")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e4"]
-atlas = ExtResource("1_entity")
-region = Rect2(256, 0, 64, 64)
-
 [resource]
 animations = [{
 "frames": [{
@@ -33,12 +25,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e4")
 }],
 "loop": false,
 "name": &"attack",
@@ -53,9 +39,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3")
 }],
 "loop": false,
 "name": &"attack anticipation",
@@ -70,9 +53,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3")
 }],
 "loop": false,
 "name": &"defeated",
@@ -87,12 +67,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e4")
 }],
 "loop": true,
 "name": &"idle",
@@ -107,12 +81,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e4")
 }],
 "loop": true,
 "name": &"walk",
